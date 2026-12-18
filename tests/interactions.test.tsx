@@ -46,3 +46,25 @@ test('project filters expose the expanded résumé work and reset to all project
 });
 test('theme toggle updates page theme, accessible label, and saved preference',async()=>{const user=userEvent.setup();render(<Navigation/>);await user.click(screen.getByRole('button',{name:'Switch to dark theme'}));expect(document.documentElement.dataset.theme).toBe('dark');expect(localStorage.getItem('theme')).toBe('dark');await user.click(screen.getByRole('button',{name:'Switch to light theme'}));expect(document.documentElement.dataset.theme).toBe('light');expect(localStorage.getItem('theme')).toBe('light');});
 test('mobile navigation closes with Escape and after choosing a section',async()=>{const user=userEvent.setup();render(<Navigation/>);await user.click(screen.getByRole('button',{name:'Open navigation'}));expect(screen.getByRole('button',{name:'Close navigation'}).getAttribute('aria-expanded')).toBe('true');await user.keyboard('{Escape}');expect(screen.getByRole('button',{name:'Open navigation'}).getAttribute('aria-expanded')).toBe('false');await user.click(screen.getByRole('button',{name:'Open navigation'}));await user.click(screen.getByRole('link',{name:'Projects'}));await waitFor(()=>expect(screen.getByRole('button',{name:'Open navigation'}).getAttribute('aria-expanded')).toBe('false'));expect(screen.getByRole('link',{name:'Projects'}).getAttribute('href')).toBe('/#projects');});
+
+test('motion control persists a pause and follows changes to the device preference',async()=>{
+ const { MotionSettings, MotionToggle } = await import('@/components/motion-settings');
+ const listeners = new Set<() => void>();
+ const media = { matches: false, addEventListener: (_:string,fn:()=>void)=>listeners.add(fn), removeEventListener: (_:string,fn:()=>void)=>listeners.delete(fn) };
+ vi.stubGlobal('matchMedia',()=>media);
+ const user=userEvent.setup();
+ render(<MotionSettings><MotionToggle/></MotionSettings>);
+ const control=screen.getByRole('switch',{name:'Portfolio animations'});
+ await waitFor(()=>expect(control.getAttribute('aria-checked')).toBe('true'));
+ await user.click(control);
+ expect(control.getAttribute('aria-checked')).toBe('false');
+ expect(localStorage.getItem('portfolio-motion-paused')).toBe('true');
+ expect(document.documentElement.dataset.motion).toBe('off');
+ await user.click(control);
+ expect(control.getAttribute('aria-checked')).toBe('true');
+ act(()=>{media.matches=true;listeners.forEach(fn=>fn());});
+ expect(control.getAttribute('aria-checked')).toBe('false');
+ expect((control as HTMLButtonElement).disabled).toBe(true);
+ act(()=>{media.matches=false;listeners.forEach(fn=>fn());});
+ expect(control.getAttribute('aria-checked')).toBe('true');
+});

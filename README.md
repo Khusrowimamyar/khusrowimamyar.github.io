@@ -69,6 +69,10 @@ Add your domain in repository **Settings → Pages → Custom domain** and follo
 
 The source upload ZIP excludes generated output. Run `npm ci` and `npm run build` to generate `out/`. With Python installed, run `python3 -m http.server 8080 --directory out` and open http://localhost:8080. Serve the folder over HTTP; double-clicking index.html does not resolve root asset paths correctly.
 
+## Motion and animation
+
+The introduction uses an original WebGL2 particle renderer: scroll to transform my name into interface, service and database shapes. The navigation’s Motion switch pauses animations and remembers the preference. Device reduced-motion settings are respected automatically. Browsers without WebGL show a readable static introduction. See `docs/Particle Motion.md` for implementation details.
+
 ## Quality and accessibility
 
 Semantic sections, a skip link, visible keyboard focus, real static mailto contact, accessible button names, reduced-motion CSS and Motion handling, persistent light/dark themes, responsive layouts, and HTML case-study routes are included. No runtime tracking or third-party font requests are used. Local system fonts avoid font loading failures.

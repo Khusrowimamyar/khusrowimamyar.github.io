@@ -1,3 +1,5 @@
+import { PageTransitions } from '@/components/page-transitions';
+import { MotionSettings } from '@/components/motion-settings';
 import type { Metadata } from 'next';
 import { Navigation } from '@/components/navigation';
 import { Footer } from '@/components/footer';
@@ -11,4 +13,4 @@ export const metadata: Metadata = {
  twitter:{card:'summary_large_image'},icons:{icon:asset('/icon.svg')},
 };
 const initTheme=`try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}`;
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:initTheme}}/></head><body><a href="#main" className="skip-link">Skip to content</a><Navigation/>{children}<Footer/></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{__html:initTheme}}/></head><body><a href="#main" className="skip-link">Skip to content</a><MotionSettings><PageTransitions><Navigation/>{children}<Footer/></PageTransitions></MotionSettings></body></html>}

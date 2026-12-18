@@ -31,9 +31,9 @@ These are the content-hashed asset URLs served at inspection time; their names m
 
 ## Application to this portfolio
 
-The current task identifies the technique and adds two projects. The custom particle system has not been copied into this portfolio. Its existing Motion card reveals and filtering remain, with small original hover details on the new illustrations.
+The initial task identified the technique and added two projects. In a subsequent request, the user authorized an original particle animation system. The implementation now includes a scroll-morphing WebGL2 hero, cursor displacement, a site-wide motion policy, heading reveals and dotted case-study transitions. See `docs/Particle Motion.md`. Reference source was inspected for research and was not copied.
 
-A future adaptation could use an original particle name/connected-stack hero, cursor displacement, and scroll morphs between frontend, backend and data forms. Keep particles within a dedicated visual region, retain readable HTML headings and ordinary navigation, provide a motion switch, and reduce particle count on phones. This would be a distinct graphics feature rather than an npm package toggle.
+The implemented adaptation uses an original particle name/connected-stack hero, cursor displacement, and scroll morphs between frontend, backend and data forms. Keep particles within a dedicated visual region, retain readable HTML headings and ordinary navigation, provide a motion switch, and reduce particle count on phones. This would be a distinct graphics feature rather than an npm package toggle.
 
 ## New project sources
 

@@ -1,10 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
-import { motion, useReducedMotion } from 'motion/react';
+import { MotionLink as Link } from './page-transitions';
+import { motion } from 'motion/react';
 import { ArrowUpRight, Braces, PenTool, Sparkles, Globe } from 'lucide-react';
 import { projects } from '@/data/projects';
+import { usePortfolioMotion } from './motion-settings';
 import { ProjectVisual } from './project-visual';
 
 const filters = ['All work', 'Full stack', 'AI & automation', 'Web & CMS', 'UI/UX'];
@@ -12,7 +13,7 @@ const categoryIcons = { 'Full stack': Braces, 'AI & automation': Sparkles, 'Web 
 
 export function ProjectGrid() {
   const [filter, setFilter] = useState('All work');
-  const reduced = useReducedMotion();
+  const { allowed } = usePortfolioMotion();
   const filtered = projects.filter(p => filter === 'All work' || p.category === filter);
 
   return <>
@@ -30,13 +31,13 @@ export function ProjectGrid() {
         return <motion.article
           className={`project-card accent-${p.accent}`}
           key={p.slug}
-          layout={reduced ? false : 'position'}
+          layout={!allowed ? false : 'position'}
           initial={false}
           transition={{ layout: { duration: 0.35, type: 'spring', bounce: 0.1 } }}
         >
           <motion.div className="project-card-inner"
             initial={false}
-            whileInView={reduced ? {} : { opacity: [0.5, 1], y: [24, 0] }}
+            whileInView={!allowed ? {} : { opacity: [0.5, 1], y: [24, 0] }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.55, delay: (index % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
