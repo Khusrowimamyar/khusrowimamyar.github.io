@@ -6,7 +6,10 @@ import { motion } from 'motion/react';
 import { ArrowUpRight, Braces, PenTool, Sparkles, Globe } from 'lucide-react';
 import { projects } from '@/data/projects';
 import { usePortfolioMotion } from './motion-settings';
+import { ParticleSlot } from './particle-slot';
 import { ProjectVisual } from './project-visual';
+
+const particleScenes:Record<string,string> = {grabcash:'cashback',writegenius:'writer',admin:'services',yardbell:'leaf',grabon:'globe',commerce:'commerce',tajalli:'globe',publications:'book',automation:'gears',design:'frontend',coastgrove:'leaf',peakmode:'peak'};
 
 const filters = ['All work', 'Full stack', 'AI & automation', 'Web & CMS', 'UI/UX'];
 const categoryIcons = { 'Full stack': Braces, 'AI & automation': Sparkles, 'Web & CMS': Globe, 'UI/UX': PenTool };
@@ -42,7 +45,7 @@ export function ProjectGrid() {
             transition={{ duration: 0.55, delay: (index % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
             <Link className="visual-link" href={`/projects/${p.slug}/`} aria-label={`Read ${p.name} case study`}>
-              <ProjectVisual type={p.visual}/>
+              <ParticleSlot scene={particleScenes[p.visual]} className="project-particle-slot" tone="light"><ProjectVisual type={p.visual}/></ParticleSlot>
               <span className="visual-open" aria-hidden="true"><ArrowUpRight size={19}/></span>
             </Link>
             <div className="project-card-body">

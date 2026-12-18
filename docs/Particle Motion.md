@@ -1,36 +1,34 @@
 # Portfolio particle motion
 
-Implemented December 17, 2026, following the user's request for an animation system inspired by Alex Jardine's portfolio. This is original implementation code; the reference's renderer and shaders were not copied.
+Updated December 17, 2026 after a second inspection of the reference's actual scrolling behavior. The first implementation pinned a morphing introduction; that did not reproduce the section-to-section movement the user requested. The current implementation replaces it with a shared viewport field. Geometry and shaders are original code.
 
-## What changed
+## Scroll behavior
 
-- A sticky introduction transforms the name Khusrow Imamyar into a frontend window, connected service nodes and a database as the reader scrolls.
-- A custom WebGL2 point renderer uses 48,000 particles on wide screens and 16,000 when initialized on narrow screens. Device pixel ratio is capped at 1.75.
-- Name positions are sampled from locally rendered system-font text. Other shapes are generated from original line, sphere and cylinder geometry. A vertex shader interpolates corresponding points with curved travel, subtle movement and local cursor displacement; a fragment shader draws soft point sprites.
-- A global Motion switch controls the renderer, scroll pin, word reveals, card layout animation and project-page dotted transitions. It remembers the user's choice in localStorage and follows live prefers-reduced-motion changes.
-- Section headings receive staggered word wipes; case-study links receive an original dotted circular cover and a fade on arrival. Next Link's onNavigate preserves ordinary modified-click, external-link and download behavior. Same-page anchors bypass the cover.
+- One fixed WebGL2 canvas persists while the document scrolls normally. The introduction occupies roughly one viewport; there is no extended pinned scroll timeline.
+- Eighteen visual stages across the introduction, about, skills, experience, twelve projects, learning and contact specify a scene and a measured rectangle. The stage closest to the reading line wins, with visibility thresholds and hysteresis to avoid flicker.
+- A change starts a 1.55-second flight with curved individual paths and staggered arrival. It completes after scrolling stops. The destination follows its section's current viewport position as the page moves.
+- Transform feedback captures current particle positions before another flight starts. Reversing direction or interrupting a flight uses that captured pose instead of restarting from an old completed scene.
+- A fast fling or long anchor jump first disperses the cloud to the sides. After 180 ms of scroll inactivity it forms the destination scene, skipping intermediate sections.
+- Desktop project cards alternate text and visual columns in a single sequence, giving each project a separate reading position. Phones retain stacked cards. Inactive stages retain their original illustrations.
+
+## Renderer and content
+
+The field uses 64,000 particles on wide screens and 22,000 when initialized on narrow screens, with device pixel ratio capped at 1.6. Fifteen generated geometries include sampled name/contact lettering, a knot, interface, service nodes, cashback coin, writing tool, headphones, globe, leaf, book, gears, peaks and side ambience. Visible text rectangles deflect traveling particles; local pointer displacement applies to non-touch input. Stage colors respond to the page theme.
+
+The global Motion switch controls the field, heading reveals, card movement and case-study transitions. It remembers the choice in localStorage and follows live device reduced-motion changes. Case-study navigation retains the existing dotted cover and arrival fade.
 
 ## Files
 
-- `src/components/particles/scenes.ts`: deterministic scene geometry and text sampling.
-- `src/components/particles/renderer.ts`: WebGL2 resources, shaders, frame loop, visibility and teardown.
-- `src/components/particle-hero.tsx`: introduction content, scroll chapters, progressive setup and input handling.
-- `src/components/motion-settings.tsx`: site-wide motion policy and accessible switch.
-- `src/components/animated-text.tsx`: heading word reveals using the existing Motion package.
-- `src/components/page-transitions.tsx`: bounded case-study transitions and navigation fallback.
+- `src/components/particle-field.tsx`: section selection, DOM measurements, scroll velocity, theme and input handling.
+- `src/components/particle-slot.tsx`: stage metadata and readable HTML/illustration fallback.
+- `src/components/particles/renderer.ts`: shaders, GPU feedback captures, timed flight, frame loop and resource cleanup.
+- `src/components/particles/scenes.ts`: deterministic original geometry and text sampling.
+- `src/components/particle-hero.tsx`: normal-height introduction and shared field mount.
+- `src/components/motion-settings.tsx`: global motion policy and accessible switch.
+- `src/components/page-transitions.tsx`: case-study navigation transitions.
 
-## Readability and performance
+## Progressive enhancement
 
-The name, introduction, links and all twelve projects remain in HTML. A missing or lost WebGL context shows the ordinary heading and collapses the extended scroll area. With JavaScript disabled, content and links remain available. Reduced motion shows a static name, removes the long pin and disables the motion switch while the device preference applies. The renderer stops its animation frame loop offscreen or in hidden tabs, and disposes buffers, shaders and program on teardown. Touch devices do not receive cursor displacement.
+All headings, links, project descriptions and illustrations remain in HTML. Disabled motion, reduced motion, missing WebGL or a lost context reveals those fallbacks. The canvas is decorative and ignores pointer events, so ordinary links remain interactive. The frame loop stops in hidden tabs; teardown releases buffers, shaders, program, observers and listeners. No runtime package was added.
 
-The effect is scoped to the introduction so particles do not obscure project descriptions. Dotted navigation transitions have a timeout that clears the cover if a destination is slow to load. There is no added runtime dependency or copied client imagery.
-
-## Verification
-
-- Unit regression verifies pause, localStorage persistence, live device preference changes and switch state.
-- Chrome verified real changing canvas output, all four scroll chapters, identical output while paused, persistence after reload, and no page errors.
-- Chrome checked 390, 768, 1024 and 1440 CSS-pixel widths without horizontal overflow; desktop/mobile screenshots were inspected.
-- Browser tests covered no-WebGL fallback, JavaScript-disabled content, project filtering and project navigation, dotted transitions, motion-disabled navigation and return anchors.
-- The full npm check and static export checks are recorded in `docs/Quality Report.md`.
-
-No claim is made that this duplicates every effect or matches the reference pixel for pixel. It adapts its particle-morphing, pointer and layered motion concepts to this portfolio's content and palette.
+The implementation follows the reference's section-selection and timed-flight architecture; it does not claim identical geometry, shading or every supporting effect. Physical-device GPU performance and a full screen-reader audit remain unmeasured. Research and verification are recorded in `Animation Reference.md` and `Quality Report.md`.

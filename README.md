@@ -71,7 +71,7 @@ The source upload ZIP excludes generated output. Run `npm ci` and `npm run build
 
 ## Motion and animation
 
-The introduction uses an original WebGL2 particle renderer: scroll to transform my name into interface, service and database shapes. The navigation’s Motion switch pauses animations and remembers the preference. Device reduced-motion settings are respected automatically. Browsers without WebGL show a readable static introduction. See `docs/Particle Motion.md` for implementation details.
+One shared WebGL2 particle field carries original shapes between page sections and individual projects. Scrolling selects the next shape; timed flights continue after scrolling stops and can reverse from their current position. The navigation’s Motion switch pauses animations and remembers the preference. Device reduced-motion settings are respected automatically. Browsers without WebGL show the readable headings and original illustrations. See `docs/Particle Motion.md` for implementation details.
 
 ## Quality and accessibility
 

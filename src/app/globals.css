@@ -51,3 +51,42 @@
 html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:after{animation-play-state:paused!important;transition:none!important;scroll-behavior:auto!important}html[data-motion=off] .animated-word{opacity:1!important;transform:none!important;clip-path:none!important}html[data-motion=off] .particle-copy h2{animation:none}html[data-motion=off] .project-card-inner:hover :is(.stack-art,.writer-art,.admin-art,.yard-art,.project-badge,.mini-coupon,.headphone-stage>svg,.tajalli-globe,.automation-chip,.design-cursor,.project-card-body){transform:none}html[data-motion=off] .project-card-inner:hover .sheet-front{transform:rotate(-5deg)}html[data-motion=off] .project-card-inner:hover .sheet-back{transform:rotate(8deg)}html[data-motion=off] .project-card-inner:hover .terminal-window{transform:rotate(-1deg)}html[data-motion=off] .project-card-inner:hover .frame-one{transform:rotate(-5deg)}html[data-motion=off] .project-card-inner:hover .frame-two{transform:rotate(5deg)}html[data-motion=off] .project-card-inner:hover .stack-row>div:nth-of-type(2){transform:none}html[data-motion=off] .project-card .visual-open,html[data-motion=off] .project-case-link:is(:hover,:focus-visible) .project-arrow{transform:none}html[data-motion=off] .project-card-inner:hover .project-visual:after{display:none}html[data-motion=off] .project-card-inner:hover .coastgrove-leaf{rotate:none}html[data-motion=off] .project-card-inner:hover .hill-front,html[data-motion=off] .project-card-inner:hover .peakmode-services>div{translate:none}
 .particle-page-wipe{position:fixed;inset:0;z-index:90;pointer-events:none;visibility:hidden;display:grid;place-items:center;isolation:isolate;background:#101b18;color:#e7f2da;will-change:clip-path,opacity}.particle-page-wipe:before{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#9ebf9b88 1px,transparent 1.5px);background-size:7px 7px;mask-image:radial-gradient(ellipse,#000,transparent 75%)}.particle-page-wipe>span{font-size:70px;letter-spacing:-8px;font-weight:700}.particle-page-wipe>span>span{color:#b5d397}
 .certification-list .credential-id{font-size:10px;letter-spacing:.015em;margin-top:5px;overflow-wrap:anywhere;color:var(--muted)}
+
+/* One viewport field hands particles between the real sections as the document scrolls. */
+.shared-particle-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s}
+html[data-particle-field=ready][data-motion=on] .shared-particle-canvas{opacity:1}
+.particle-story{height:calc(100svh - 85px);min-height:680px}.particle-story .particle-sticky{position:relative;top:auto;height:100%;min-height:680px}
+.particle-slot{--field-ink:var(--accent);position:relative;isolation:isolate;min-width:0;flex-shrink:0}.particle-slot[data-field-tone=dark]{--field-ink:#d3ead0}.particle-slot[data-field-tone=light]{--field-ink:#315a39}
+.particle-slot-fallback{position:absolute;inset:0;display:grid;place-items:center;opacity:1;transition:opacity .28s}
+html[data-particle-field=ready][data-motion=on] .particle-slot[data-particle-active=true]>.particle-slot-fallback{opacity:0}
+.particle-fallback-icon{color:var(--accent);opacity:.4}
+.particle-stage.particle-slot{flex:1;min-height:280px;flex-shrink:1}.particle-stage .particle-name{inset:0;font-size:clamp(44px,9vw,136px);width:100%;height:100%}
+.section-particle-slot{height:285px;width:100%;margin-top:24px}.about-particle-story{min-width:0}.about-particle-story .section-particle-slot{margin-top:36px}
+.field-section-heading{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px}.field-section-heading>div>p{margin-top:22px}.field-section-heading .section-particle-slot{margin-top:0;height:255px}
+.experience-intro .section-particle-slot{height:235px;margin-top:28px}
+.project-particle-slot{height:292px;width:100%;border-radius:11px 11px 5px 5px;background:var(--card-tint);overflow:hidden}
+.project-particle-slot .project-visual{height:100%!important;width:100%}
+.foundations-particle-slot{height:180px;margin-top:20px}.contact-particle-slot{height:160px;margin-bottom:20px;max-width:450px}
+.particle-slot-fallback .project-visual{border-radius:inherit}
+@media(max-width:1000px) and (min-width:701px){.project-particle-slot{height:275px}.section-particle-slot{height:230px}.field-section-heading{gap:20px}.experience-intro .section-particle-slot{height:190px}}
+@media(max-width:800px){.particle-story{height:calc(100svh - 73px);min-height:660px}.particle-story .particle-sticky{min-height:660px}.about-particle-story .section-particle-slot{max-width:440px;margin-inline:auto;height:220px}.field-section-heading{grid-template-columns:1fr;gap:25px}.field-section-heading .section-particle-slot{height:220px;max-width:460px;margin:auto}.experience-intro .section-particle-slot{max-width:430px;height:210px}.particle-bottom>span:nth-child(2){display:none}}
+@media(max-width:700px){.project-particle-slot{height:292px}}
+@media(max-width:520px){.particle-stage.particle-slot{min-height:235px}.section-particle-slot{height:210px}.foundations-particle-slot{height:155px}.contact-particle-slot{height:145px}.particle-bottom>.mono{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.shared-particle-canvas{display:none}.particle-slot-fallback{opacity:1!important}}
+/* Project chapters give each scene its own reading position and open visual space. */
+@media(min-width:801px){
+ .project-grid{grid-template-columns:minmax(0,1fr);gap:38px}
+ .project-card-inner{display:grid;grid-template-columns:1fr 1.08fr;align-items:stretch;min-height:375px}
+ .project-card .visual-link{order:2;padding:10px;border-radius:18px;display:flex;align-items:stretch}
+ .project-card:nth-child(even) .visual-link{order:0}
+ .project-card-body{order:1;padding:30px 32px 24px;min-width:0;justify-content:center}
+ .project-card-topline{margin-top:0}.project-category{padding-left:0;box-shadow:none;background:transparent}
+ .project-card-body .project-meta{margin-top:20px}.project-card-body .project-title h3{font-size:30px}
+ .project-particle-slot{height:100%;min-height:350px;border-radius:11px}
+ .project-card-body .tags{margin-top:0}.project-case-link{margin-top:auto;padding-top:16px}
+ .project-card-body .project-summary{margin-bottom:20px}.project-card .visual-open{top:25px;right:25px}
+ .project-card-inner:hover .project-card-body{transform:none}
+ .project-card .particle-slot-fallback .stack-art,.project-card .particle-slot-fallback .yard-art{padding-top:50px}
+ .project-card .particle-slot-fallback .writer-art{margin-top:50px}
+}
+@media(min-width:701px) and (max-width:800px){.project-grid{grid-template-columns:minmax(0,1fr)}}

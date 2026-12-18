@@ -1,5 +1,6 @@
 // Original point-cloud scenes. All geometry uses width-relative coordinates.
 export type ParticleScene = { points: Float32Array; name: string };
+export const sceneKeys = ['name','frontend','services','data','knot','cashback','writer','commerce','globe','leaf','book','gears','peak','hello','ambient'];
 export const sceneNames = ['Khusrow Imamyar', 'Frontend interfaces', 'Connected services', 'Data & systems'];
 
 export function createScenes(count: number): ParticleScene[] {
@@ -53,5 +54,54 @@ export function createScenes(count: number): ParticleScene[] {
     if(i%4!==0){const level=[-.2,-.065,.065,.2][Math.floor(random()*4)];return[Math.cos(a)*r,level+Math.sin(a)*.075,Math.sin(a)*.16];}
     return[Math.cos(a)*r,(random()-.5)*.4+Math.sin(a)*.075,Math.sin(a)*.16];
   });
-  return[name,frontend,services,data];
+  const knot=make('Connected ideas',()=>{
+    const t=random()*Math.PI*2,side=random()*Math.PI*2;
+    const x=(2+Math.cos(3*t))*Math.cos(2*t)*.14,y=(2+Math.cos(3*t))*Math.sin(2*t)*.14,z=Math.sin(3*t)*.14;
+    return[x+Math.cos(side)*.017,y+Math.sin(side)*.017,z];
+  });
+  const coin=make('Cashback',i=>{
+    const a=random()*Math.PI*2,r=i%3===0?Math.sqrt(random())*.29:.29;
+    return[Math.cos(a)*r,Math.sin(a)*r,(random()-.5)*.07];
+  });
+  function traced(name:string,segments:number[][]){
+    return make(name,()=>{const p=segments[Math.floor(random()*segments.length)],t=random();return[p[0]+(p[2]-p[0])*t+(random()-.5)*.002,p[1]+(p[3]-p[1])*t+(random()-.5)*.002,(random()-.5)*.012];});
+  }
+  const writer=traced('Writing',[
+    [-.3,-.24,.15,.25],[-.23,-.3,.22,.19],[.15,.25,.22,.19],[-.3,-.24,-.32,-.33],[-.32,-.33,-.23,-.3],
+    [-.2,-.38,.34,-.38],[.36,.16,.36,.33],[.28,.245,.44,.245],[.31,.19,.41,.3]
+  ]);
+  const commerce=make('Sound and commerce',i=>{
+    if(i%3===0){const left=i%2===0?-1:1;return[left*(.25+random()*.07),(random()-.5)*.22-.06,(random()-.5)*.08];}
+    const a=random()*Math.PI;return[Math.cos(a)*.29,Math.sin(a)*.29-.02,(random()-.5)*.04];
+  });
+  const globe=make('Around the web',i=>{
+    const a=random()*Math.PI*2;
+    if(i%2===0){const lat=[-.7,-.35,0,.35,.7][i%5],radius=Math.sqrt(1-lat*lat)*.3;return[Math.cos(a)*radius,lat*.3,Math.sin(a)*radius];}
+    const ring=(i%6)*Math.PI/6;return[Math.cos(a)*Math.cos(ring)*.3,Math.sin(a)*.3,Math.cos(a)*Math.sin(ring)*.3];
+  });
+  const leaf=make('Growing ideas',i=>{
+    const t=random(),side=i%2===0?1:-1;
+    if(i%4===0)return[(t-.5)*.5,(t-.5)*.64,0];
+    const breadth=Math.sin(t*Math.PI)*.16*(i%5===0?random():1);
+    return[(t-.5)*.45+side*breadth,(t-.5)*.6-side*breadth*.55,Math.sin(t*Math.PI)*.04];
+  });
+  const book=traced('Publishing',[
+    [0,-.22,0,.24],[0,.24,-.34,.31],[-.34,.31,-.34,-.16],[-.34,-.16,0,-.22],
+    [0,.24,.34,.31],[.34,.31,.34,-.16],[.34,-.16,0,-.22],
+    [-.28,.18,-.06,.13],[-.28,.09,-.06,.04],[-.28,0,-.06,-.05],[.06,.13,.28,.18],[.06,.04,.28,.09],[.06,-.05,.28,0]
+  ]);
+  const gears=make('Automation',i=>{
+    const a=random()*Math.PI*2,side=i%2===0?-1:1,r=.15+Math.max(0,Math.sin(a*12))*.035;
+    return[side*.17+Math.cos(a)*r,side*.06+Math.sin(a)*r,(random()-.5)*.035];
+  });
+  const peak=traced('Technology',[
+    [-.42,-.2,-.1,.27],[-.1,.27,.21,-.2],[.02,.07,.16,.3],[.16,.3,.44,-.2],[-.42,-.2,.44,-.2],
+    [-.1,.27,.03,.06],[.03,.06,.1,.17],[.1,.17,.21,-.2],[-.22,-.2,-.1,-.04],[-.1,-.04,.02,-.2]
+  ]);
+  ctx.clearRect(0,0,1400,500);ctx.fillText('LET’S',700,220);ctx.fillText('CONNECT',700,420);
+  const helloPixels=ctx.getImageData(0,0,1400,500).data,helloPoints:number[][]=[];
+  for(let y=0;y<500;y+=2)for(let x=0;x<1400;x+=2)if(helloPixels[(y*1400+x)*4+3]>160)helloPoints.push([(x-700)/700*.96,(250-y)/700*.96,0]);
+  const hello=make('Let’s connect',()=>helloPoints[Math.floor(random()*helloPoints.length)]);
+  const ambient=make('Passing through',()=>[(random()<.5?-1:1)*(.7+random()*.28),(random()-.5)*1.5,(random()-.5)*.2]);
+  return[name,frontend,services,data,knot,coin,writer,commerce,globe,leaf,book,gears,peak,hello,ambient];
 }

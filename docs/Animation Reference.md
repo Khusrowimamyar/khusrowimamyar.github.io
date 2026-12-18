@@ -29,11 +29,15 @@ The inspected interaction code explicitly states that magnetic buttons, scrambli
 
 These are the content-hashed asset URLs served at inspection time; their names may change with deployment. No third-party GSAP, Three.js or Lenis dependency was identified in the inspected animation modules. The observed renderer calls WebGL2 directly.
 
+## Observed scroll behavior and correction
+
+A second Chrome inspection followed the live canvas through several scroll positions. Its rectangle remained fixed to the viewport. At scroll position 650, the reference's name-to-knot transition was partway through after 180 ms and completed after waiting two seconds without further scrolling. Later sections selected different objects on the same field.
+
+The scene selection code measures visible section stages, keeps the dominant stage with hysteresis, and starts a timed flight. This is not a pinned introduction whose morph progress is scrubbed directly by scroll distance. The engine captures in-flight geometry with GPU transform feedback when a transition is interrupted. Fast flings scatter into ambient side particles and settle on the final stage when scrolling slows or stops.
+
 ## Application to this portfolio
 
-The initial task identified the technique and added two projects. In a subsequent request, the user authorized an original particle animation system. The implementation now includes a scroll-morphing WebGL2 hero, cursor displacement, a site-wide motion policy, heading reveals and dotted case-study transitions. See `docs/Particle Motion.md`. Reference source was inspected for research and was not copied.
-
-The implemented adaptation uses an original particle name/connected-stack hero, cursor displacement, and scroll morphs between frontend, backend and data forms. Keep particles within a dedicated visual region, retain readable HTML headings and ordinary navigation, provide a motion switch, and reduce particle count on phones. This would be a distinct graphics feature rather than an npm package toggle.
+The initial pinned introduction was a mismatch for this behavior. It has been replaced by one fixed viewport field, measured section stages, timed flights, GPU pose capture on interruption, fast-scroll ambience and separate project reading positions. Original shapes reflect this portfolio's projects. All content retains HTML fallbacks and a global motion control. See `docs/Particle Motion.md` for implementation details. Reference code was inspected for research and was not copied.
 
 ## New project sources
 

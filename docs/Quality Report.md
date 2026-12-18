@@ -53,3 +53,13 @@ The full npm check passes five interaction tests alongside lint, type checking a
 - Chrome checked the five experience roles, four credential metadata entries, updated YardBell case-study copy and exact downloaded PDF bytes at 1440 and 390 CSS pixels. No page errors or horizontal overflow occurred. Desktop certification layout was visually reviewed.
 - An extracted backup under `release/` was being included in local lint/type checks. Those checks now exclude the ignored release directory, keeping validation on the active project rather than historical source copies.
 - Direct LinkedIn browsing reached its sign-in wall. Certification metadata came from the publicly indexed profile; the availability of newer private or not-yet-indexed courses could not be verified.
+
+## Section-to-section particle correction · December 17, 2026
+
+The pinned introduction was replaced after inspecting the reference's live scroll behavior and scene-selection source. One fixed canvas now follows measured section stages and starts timed flights; GPU transform feedback preserves the current pose when interrupted. Fast scrolling uses a temporary side cloud. Desktop projects have separate alternating rows so each scene can be selected independently.
+
+- `npm run check` passed lint, TypeScript, all five interaction tests and the production static export. The export audit passed 411 local references across sixteen HTML files.
+- Chrome instrumentation confirmed the flight progressed from approximately 0.20 to 1.00 while scroll position remained fixed at 935 pixels. The same canvas element persisted through section changes and reverse scrolling.
+- Instrumented checks exercised eleven GPU captures without WebGL errors. Fast jumps entered ambient mode and settled on the final project scene. Twelve-project reset and six-project CMS filtering passed.
+- Motion-off fallback visibility, preference persistence, live theme changes, initial device reduced motion, absent WebGL and disabled JavaScript were verified. Responsive checks covered widths 390, 768, 1024 and 1440 with no horizontal overflow. Desktop project and mobile screenshots were reviewed.
+- No page errors occurred. Physical-device frame rates, Lighthouse and a complete assistive-technology audit remain unmeasured.
