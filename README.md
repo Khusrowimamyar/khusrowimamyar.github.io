@@ -24,7 +24,7 @@ Keep `package-lock.json`. It records the exact tested dependency tree. Use `npm 
 | Résumé | `public/resume/Khusrow-Imamyar-Resume.pdf` |
 | Social preview | `public/social-preview.png` |
 
-The résumé is an unchanged copy of the latest uploaded general résumé, `Khusrow Imamyar Resume(3).pdf`, uploaded November 3 local time / November 4 UTC. Employment uses the corrected June 2024 SDE start date. Do not replace it with an older three-role GrabOn résumé.
+The résumé download is an unchanged copy of `Khusrow Imamyar Resume..pdf`, supplied from the user's local files on December 17, 2026. The website's current experience and skills use this version. Earlier résumé versions remain historical evidence for additional portfolio projects. The public download retains the stable filename `Khusrow-Imamyar-Resume.pdf`.
 
 GitHub is deliberately blank because no verified username was found. Add its full URL to `profile.github`; the contact section will show it automatically. No fake link is displayed.
 

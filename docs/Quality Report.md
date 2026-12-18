@@ -44,3 +44,12 @@ Added an original WebGL2 particle introduction, scroll-driven name/interface/ser
 Chrome verified changing canvas output, all scroll chapters, paused output and preference persistence, live device reduced-motion changes, no-WebGL fallback and JavaScript-disabled content. Checked widths of 390, 768, 1024 and 1440 CSS pixels without horizontal overflow, plus existing project filtering. Browser checks also verified case-study arrival, next-project transitions and normal navigation with motion disabled. No page errors occurred in these checks. Desktop and phone screenshots were visually reviewed.
 
 The full npm check passes five interaction tests alongside lint, type checking and the static build. The root export link audit remains passing. Physical-device GPU performance, a full screen-reader audit and Lighthouse were not measured.
+
+## Résumé and certification refresh · December 17, 2026
+
+- Read both pages of the newly supplied `Khusrow Imamyar Resume..pdf`; replaced the public PDF without editing its bytes. Source, public asset and exported asset SHA-256: `20534496cee552d3d9b2d53657f5806b9939d72a6acda204f39b65b8c8bb7c48`.
+- Updated current skills, five experience entries, selected project contributions and about copy from the new résumé. Added public-profile issue dates and IDs for the existing four certifications; no new course was invented.
+- `npm run check` passed lint, TypeScript, all five interaction tests and production build. Export verification passed all 411 local references across sixteen HTML files.
+- Chrome checked the five experience roles, four credential metadata entries, updated YardBell case-study copy and exact downloaded PDF bytes at 1440 and 390 CSS pixels. No page errors or horizontal overflow occurred. Desktop certification layout was visually reviewed.
+- An extracted backup under `release/` was being included in local lint/type checks. Those checks now exclude the ignored release directory, keeping validation on the active project rather than historical source copies.
+- Direct LinkedIn browsing reached its sign-in wall. Certification metadata came from the publicly indexed profile; the availability of newer private or not-yet-indexed courses could not be verified.
