@@ -36,3 +36,9 @@ Architecture checked against https://nextjs.org/docs/app/guides/static-exports a
 ## Animated card refresh · November 9, 2026
 
 The user chose an animated filterable grid. GrabOn.ca was inspected through a homepage screenshot, branding extraction, HTML, CSS and public JavaScript. Layered image/content panels, overlapping badges and rounded surfaces informed the card layout. IntersectionObserver scroll reveals are evidenced in its JavaScript; exact animation timings here are original choices. New project illustrations are authored in JSX/CSS with Lucide icons, not product screenshots. See `DESIGN.md` for reference tokens and implementation choices.
+
+## Additional websites · December 17, 2026
+
+The user supplied CoastGrove.ca and PeakModeTech.com as projects to add. Both public sites were read and visually inspected in Chrome. CoastGrove uses WordPress and Elementor with service and quote-request pages. PeakMode Tech uses WordPress and loads GSAP, ScrollTrigger and Lenis; its service catalogue, work and contact sections inform the description. Broad website-development contributions are attributed from the user’s request. Detailed feature ownership, business results and the company’s other client projects are not inferred. Both cards use original illustrative artwork and have dedicated case-study routes. The portfolio now has twelve entries.
+
+Alex Jardine’s portfolio was inspected in source and a running Chrome session to identify its WebGL2 particle renderer, scroll-driven morphs, cursor displacement and halftone navigation. See `docs/Animation Reference.md` for the breakdown and direct source links. This research does not claim that the particle renderer was added here.

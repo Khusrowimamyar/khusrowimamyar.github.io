@@ -28,3 +28,11 @@ This is a local preview and static build; no public deployment or repository pus
 Lighthouse and a complete assistive-technology audit were not run. The older `/portfolio` base-path export was verified before this refresh; this refresh's export verification covers the root configuration.
 
 The installed Node 25 version produced engine-range warnings during dependency installation, although all current checks passed. The original install reported seven moderate dependency advisories; a subsequent detailed audit could not reach the npm registry. Dependency remediation was outside this card-design change.
+
+## Project additions · December 17, 2026
+
+- Added CoastGrove and PeakMode Tech, bringing the project count to twelve, with two original illustrations and static case-study routes.
+- `npm run check` passed: lint, TypeScript, all four interaction tests and production build.
+- `python3 scripts/verify-export.py` passed 411 local links/assets across sixteen HTML files.
+- Local Chrome checked twelve cards, the six-entry CMS filter, both new case-study pages and their external links at 1440, 768 and 390 CSS pixels. No page errors or horizontal overflow occurred. Desktop and phone screenshots of the added cards were inspected.
+- Animation reference research was observed in Chrome and checked against the reference site's public JavaScript and CSS. No particle engine was added to the portfolio in this change.

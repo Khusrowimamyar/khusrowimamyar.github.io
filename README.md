@@ -1,6 +1,6 @@
 # Khusrow Imamyar · Developer portfolio
 
-Next.js App Router, TypeScript, Tailwind CSS v4, Motion, and Lucide. A static, editable portfolio with ten résumé-backed project case studies. No database, paid API, form service, or account required.
+Next.js App Router, TypeScript, Tailwind CSS v4, Motion, and Lucide. A static, editable portfolio with twelve project case studies drawn from my résumé and supplied website projects. No database, paid API, form service, or account required.
 
 ## Open in VS Code
 
